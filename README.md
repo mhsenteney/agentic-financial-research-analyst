@@ -39,9 +39,8 @@ and an explicit list of caveats.
 
 ## The studies
 
-Eleven studies span analysts and earnings, Fed communication, valuations and capital flows,
-ETFs and market liquidity, sector performance, news sentiment, and automotive innovation.
-Each links to its full executive report.
+Eight studies span analysts and earnings, valuations and capital flows, ETFs and market
+liquidity, and sector performance. Each links to its full executive report.
 
 ### Analysts & the earnings cycle
 
@@ -108,7 +107,7 @@ as a *source* of global liquidity shocks rather than an importer. After the EU's
 mandate, EU markets' cross-border co-movement rose more than controls (descriptive
 difference-in-differences +0.14). *A country-level descriptive probe.*
 
-### Sectors, sentiment & the real economy
+### Sector performance
 
 **[How different are U.S. equity-sector outcomes over 25 years?](reports/sector_performance_quarterly_executive_report.html)**
 *U.S. equity, 11 GICS sectors, 1999Q2–2024Q4 · CRSP, value-weighted, total return*
@@ -121,16 +120,15 @@ worst sectors by ~**20.8%**; leadership rotates materially by decade; and defens
 
 ## Viewing the reports
 
-Each report is a **single self-contained HTML file** (all charts and styles embedded), so the
-simplest way to read one is to **download it and open it in any browser** — nothing else needed.
+The reports are published as a static site via **GitHub Pages** — open the landing page and click
+any report; nothing to download:
 
-GitHub displays HTML as source rather than rendering it, so clicking a link in this repo shows the
-markup. To read them as intended, either:
+**→ https://mhsenteney.github.io/agentic-financial-research-analyst/**
 
-- **Download** the file (from a report's page, use the download / "Raw" button) and open it locally, or
-- **Enable [GitHub Pages](https://docs.github.com/en/pages)** for this repo (Settings → Pages →
-  deploy from `main`, root). The included [`index.html`](index.html) then becomes a browsable
-  landing page linking to all eleven reports.
+Each report is also a **single self-contained HTML file** (all charts and styles embedded), so you
+can alternatively grab one from [`reports/`](reports/) and open it in any browser offline. Note
+that viewing a report through GitHub's *file view* shows the raw HTML source rather than the
+rendered page — use the live site (or download) to read it as intended.
 
 
 ---
