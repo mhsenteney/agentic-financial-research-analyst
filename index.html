@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Financial Research Analyst — Executive Reports</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f7f8fa; --panel-hover:#eef1f5; --border:#e2e6ec;
+    --text:#1a1d21; --muted:#5b6470; --faint:#8a929c; --accent:#1f5fbf; --accent-soft:#e8f0fc;
+    --badge-bg:#fff4e5; --badge-text:#9a5b00; --badge-border:#f4d9ad;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1216; --panel:#171b21; --panel-hover:#1e242c; --border:#272e37;
+      --text:#e8ebef; --muted:#9aa4b0; --faint:#6b7482; --accent:#6ea8ff; --accent-soft:#182636;
+      --badge-bg:#2a2213; --badge-text:#e6b866; --badge-border:#4a3c1e;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:48px 24px 72px}
+  header{margin-bottom:8px}
+  h1{font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.15; margin:0 0 10px; letter-spacing:-.02em}
+  .tagline{font-size:1.08rem; color:var(--muted); margin:0 0 20px; max-width:65ch}
+  .badge{
+    display:inline-block; font-size:.78rem; font-weight:600; letter-spacing:.02em;
+    background:var(--badge-bg); color:var(--badge-text); border:1px solid var(--badge-border);
+    border-radius:999px; padding:5px 12px; margin-bottom:22px;
+  }
+  .intro{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:18px 20px; margin:0 0 34px; font-size:.96rem; color:var(--muted);
+  }
+  .intro strong{color:var(--text)}
+  .intro a{color:var(--accent); text-decoration:none}
+  .intro a:hover{text-decoration:underline}
+  .flow{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.82rem;
+    color:var(--faint); margin-top:12px; line-height:1.5; overflow-x:auto; white-space:nowrap;
+  }
+  h2.theme{
+    font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--faint);
+    font-weight:700; margin:36px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border);
+  }
+  a.card{
+    display:block; text-decoration:none; color:inherit; background:var(--panel);
+    border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:12px;
+    transition:background .12s ease, border-color .12s ease, transform .12s ease;
+  }
+  a.card:hover{background:var(--panel-hover); border-color:var(--accent); transform:translateY(-1px)}
+  .eyebrow{font-size:.78rem; color:var(--faint); margin-bottom:4px}
+  .card h3{margin:0 0 8px; font-size:1.12rem; line-height:1.3; color:var(--text)}
+  .card h3 .arrow{color:var(--accent); font-weight:400}
+  .headline{margin:0; font-size:.95rem; color:var(--muted)}
+  .headline b{color:var(--text); font-weight:600}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:.86rem; color:var(--faint)}
+  footer a{color:var(--accent); text-decoration:none}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Agentic Financial Research Analyst</h1>
+    <p class="tagline">An AI agent that turns a plain-language finance question into a
+      reproducible, self-checking descriptive study — and ships each one as a stand-alone
+      executive briefing. These are those briefings.</p>
+    <span class="badge">⚠ Work in progress — reports only; code &amp; docs to follow (TBD)</span>
+  </header>
+
+  <div class="intro">
+    Hand the agent a research idea in plain English; it discovers the datasets, confirms access,
+    generates a <strong>deterministic Python pipeline</strong> (no model in the compute loop),
+    produces the tables and charts, and <strong>verifies every number</strong> — against the
+    underlying data and against the published record — before writing it into a report. Full
+    detail in the <a href="README.md">README</a>.
+    <div class="flow">idea → discover data → confirm access → deterministic engine → figures → internal + external checks → report</div>
+  </div>
+
+  <h2 class="theme">Analysts &amp; the earnings cycle</h2>
+
+  <a class="card" href="reports/analyst_predict_vs_react_executive_report.html">
+    <div class="eyebrow">I/B/E/S, U.S., 2015–2025 · ~11.1M analyst actions</div>
+    <h3>Do analysts predict earnings, or react to them? <span class="arrow">→</span></h3>
+    <p class="headline">Predominantly <b>react</b>: price-target changes are ~<b>14× more frequent</b>
+      after a report than before, and EPS forecasts are walked down to a bar ~61% of firms clear.</p>
+  </a>
+
+  <a class="card" href="reports/runup_earnings_reaction_executive_report.html">
+    <div class="eyebrow">U.S. common stocks · 170,103 announcements · 2010–2024</div>
+    <h3>Does the prior run-up change the earnings reaction? <span class="arrow">→</span></h3>
+    <p class="headline">The same news pays differently by price path: a beat earns <b>+2.4%</b> after
+      a big decline vs <b>+2.0%</b> after a big run-up — but the surprise itself still dominates.</p>
+  </a>
+
+  <h2 class="theme">Central-bank communication</h2>
+
+  <a class="card" href="reports/fomc_communication_channels_executive_report.html">
+    <div class="eyebrow">U.S. FOMC · 277 statements, 93 press conferences · FRBSF data</div>
+    <h3>Statement or press conference — which moves markets? <span class="arrow">→</span></h3>
+    <p class="headline">The press conference has <b>overtaken the statement</b>, from <b>27% to 69%</b>
+      of policy-surprise variance; the statement sets the rate, the presser moves the long end.</p>
+  </a>
+
+  <h2 class="theme">Valuations &amp; where corporate cash comes from</h2>
+
+  <a class="card" href="reports/money_invested_vs_pe_executive_report.html">
+    <div class="eyebrow">U.S., 1970–2025 · Compustat/CRSP + Fed Z.1 + Shiller</div>
+    <h3>Did "more money invested" drive up valuations? <span class="arrow">→</span></h3>
+    <p class="headline">Not from new money. CAPE rose <b>12 → 33</b>, but true new money didn't track it —
+      the dominant correlate is the <b>falling 10-year Treasury yield</b> (corr −0.71).</p>
+  </a>
+
+  <a class="card" href="reports/equity_capital_uses_executive_report.html">
+    <div class="eyebrow">U.S. nonfinancial common stocks · FY2000–2024 · 76,571 firm-years</div>
+    <h3>When you buy a stock, does the money reach the company? <span class="arrow">→</span></h3>
+    <p class="headline">Only at issuance: new equity raised <b>$3.4T</b> vs <b>$10.9T</b> in buybacks —
+      the public market was a <b>net cash exit in 23 of 25 years</b>.</p>
+  </a>
+
+  <h2 class="theme">ETFs, co-movement &amp; global liquidity</h2>
+
+  <a class="card" href="reports/etf_growth_and_ownership_executive_report.html">
+    <div class="eyebrow">U.S. ETFs, 1993–2025 · CRSP + 13F · 4,779 funds</div>
+    <h3>How big is the U.S. ETF market, and who controls it? <span class="arrow">→</span></h3>
+    <p class="headline">A ~<b>$13.4tn</b> market, <b>78% equity</b>, ~60% institutionally owned, with the
+      top three sponsors holding <b>72%</b> of all assets.</p>
+  </a>
+
+  <a class="card" href="reports/etf_comovement_executive_report.html">
+    <div class="eyebrow">CRSP daily · top 1,500 stocks · 1996–2024</div>
+    <h3>Are U.S. stocks moving in lockstep because of ETFs? <span class="arrow">→</span></h3>
+    <p class="headline">Co-movement rose, but it's <b>crisis-driven, not an ETF story</b>: the ETF link is a
+      shared trend that vanishes in year-over-year changes (+0.29 → −0.24).</p>
+  </a>
+
+  <a class="card" href="reports/imported_liquidity_transparency_executive_report.html">
+    <div class="eyebrow">38 markets · 2003–2023 · 41,644 country-weeks · Compustat Global + NA</div>
+    <h3>Does market liquidity move together across countries? <span class="arrow">→</span></h3>
+    <p class="headline">Yes, and it spikes in crises — peaking at <b>0.48</b> in the COVID "dash for cash,"
+      ~<b>8.6×</b> calm levels; EU co-movement rose after the 2005 IFRS mandate.</p>
+  </a>
+
+  <h2 class="theme">Sectors, sentiment &amp; the real economy</h2>
+
+  <a class="card" href="reports/sector_performance_quarterly_executive_report.html">
+    <div class="eyebrow">U.S. equity · 11 GICS sectors · 1999Q2–2024Q4 · CRSP</div>
+    <h3>How different are U.S. equity-sector outcomes over 25 years? <span class="arrow">→</span></h3>
+    <p class="headline">Sector choice dominates: annual returns span <b>1.0% to 9.9%</b>, the typical quarter
+      separates best and worst by ~<b>20.8%</b>, and leadership rotates by decade.</p>
+  </a>
+
+  <a class="card" href="reports/news_sentiment_trends_executive_report.html">
+    <div class="eyebrow">GDELT (301M records, 1979–2026) + RavenPack · 20-outlet panel</div>
+    <h3>Is the news really getting more negative? <span class="arrow">→</span></h3>
+    <p class="headline">Flat overall since 2016, but major outlets' negative share rose <b>71% → 78%</b> —
+      and GDELT's archive is <b>three measurement regimes, not one series</b>.</p>
+  </a>
+
+  <a class="card" href="reports/automotive_innovation_executive_report.html">
+    <div class="eyebrow">U.S. vehicles MY1984–2025 · global EV 2010–2025 · automaker equity 2010–2024</div>
+    <h3>How has automotive innovation changed — and where are EVs going? <span class="arrow">→</span></h3>
+    <p class="headline">Electrified powertrains reached <b>48%</b> of the 2025 U.S. menu; China takes ~<b>63%</b>
+      of world EV sales; $1 in Tesla since its 2010 listing grew to ~<b>$254</b>.</p>
+  </a>
+
+  <footer>
+    <p>Built by <b>Michael Senteney</b> (Yale University) · studies generated and verified with
+      <a href="https://www.anthropic.com/claude-code">Claude Code</a>.<br>
+      Descriptive research, provided for information only — not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
