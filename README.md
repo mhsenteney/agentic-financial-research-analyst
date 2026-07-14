@@ -1,13 +1,13 @@
 # Agentic Financial Research Analyst
 
-An AI agent that turns a plain-language empirical-finance question into a **reproducible,
+An AI agent that turns a user empirical-finance question into a **reproducible,
 self-checking descriptive study** — and ships each one as a stand-alone **executive briefing**.
 
-This repository shares those briefings: **11 executive reports**, one per study, each a
+This repository shares those briefings: **8 executive reports**, one per study, each a
 single self-contained HTML file with the key charts, tables, and findings embedded.
 
 > ### ⚠️ Work in progress
-> Right now this repo contains **only the executive reports and this README**. The system
+> Currently this repo contains **only the executive reports and this README**. The system
 > that produces them — the agent skill definitions, the deterministic study engines, the
 > per-study methodology and verification documentation — will be published here **in stages
 > (TBD)**. Treat what's here as a portfolio of outputs; the code and full docs are coming.
@@ -17,7 +17,7 @@ single self-contained HTML file with the key charts, tables, and findings embedd
 ## What this is
 
 The **Agentic Financial Research Analyst** is a research-automation system built on
-[Claude Code](https://www.anthropic.com/claude-code). You hand it a research idea in plain
+an agentic framework. You hand it a research idea in plain
 English — *"do sell-side analysts predict earnings or react to them?"* — and it:
 
 1. **discovers** which datasets the question needs,
@@ -34,75 +34,6 @@ it is the evidence, laid out and verified.
 Each study ends in a self-contained **executive briefing** (the HTML files in [`reports/`](reports/)):
 a print/PDF-ready summary with KPI cards, the key charts (embedded as images), the key tables,
 and an explicit list of caveats.
-
----
-
-## How it works
-
-The design goal is **trustworthy automation**: the language model does the *thinking* (framing,
-dataset discovery, code generation, verification), but the study itself runs as ordinary,
-auditable Python. Four principles hold the whole thing together.
-
-**1 · The design layer and the compute layer are separate — on purpose.**
-Claude designs the study and writes the code. The study then runs as **deterministic Python with
-no model in the loop**: `extract → build panels → descriptive statistics → figures → provenance
-manifest → validation gates`. Same inputs, same outputs — it reproduces identically on a laptop
-or on an unattended server, with no LLM variability in the numbers.
-
-**2 · Every number traces to a data cell.**
-Each figure quoted in a report resolves to a specific cell in a shipped `.csv`. The report
-build is mechanically audited — a dangling "Figure 3" or a KPI that doesn't tie back to a
-table fails the build. Nothing is hand-typed into a briefing.
-
-**3 · Claims are checked twice — internally and against the outside world.**
-- *Internal* validation is deterministic: structural checks, data-sufficiency thresholds
-  (enough observations per cell, missingness, sample attrition, concentration), and cross-file
-  consistency.
-- *External* validation is done by the agent: each externally-checkable claim is verified
-  against a **real, retrievable source**, and the report stores a **verbatim excerpt** plus a
-  **verdict label** — `CONFIRMED` / `PARTIAL` / `MISMATCH` / `UNVERIFIED` / `data-only`. Bespoke
-  magnitudes with no external referent are labelled `data-only` rather than dressed up as
-  externally confirmed.
-
-**4 · Changes are governed, and history is preserved.**
-Revisions to an existing study go through a controlled path — justify the change and get sign-off
-*before* writing code, **archive (never silently delete)** superseded outputs, re-run both
-validation layers, and record a structured audit-log entry of what changed and why. Every run
-also writes a provenance manifest (per-source row counts, pull dates, package versions).
-
-### The pipeline, end to end
-
-```
-plain-language idea
-        │
-        ▼
- dataset discovery ──► access confirmation ──► deterministic engine (Python, no LLM)
-                                                       │
-                     extract → panels → descriptives → figures → provenance manifest
-                                                       │
-                                                       ▼
-                       internal gates (structural + data-sufficiency + consistency)
-                                                       │
-                                                       ▼
-                     external verification (agent: excerpt + verdict per claim)
-                                                       │
-                                                       ▼
-                          self-contained executive report  ◄── you are here
-```
-
-### Data sources
-
-The studies draw on a mix of licensed and free/public data, depending on the question:
-
-- **WRDS** — CRSP, Compustat (US and Global), I/B/E/S, Thomson/SEC 13F institutional holdings,
-  RavenPack news analytics.
-- **Public / free** — the Federal Reserve's Z.1 Financial Accounts (via DBnomics), Robert
-  Shiller's long-run valuation data, GDELT (global news tone), the IEA and Our World in Data
-  (electric-vehicle sales), the EPA/DOE `fueleconomy.gov` database, the Federal Reserve Bank of
-  San Francisco's monetary-policy event-study data, and `yfinance` for cross-checks.
-
-Raw licensed data is **never** redistributed — the reports contain only aggregated statistics,
-charts, and small summary tables derived from those sources.
 
 ---
 
@@ -129,16 +60,6 @@ beat pays **+2.4%** (3-day) after a big intra-quarter *decline* but only **+2.0%
 *run-up*; merely meeting consensus costs more after a run-up (−1.2% vs −0.9%); misses are
 punished hardest at *both* extremes. The prior path tilts the reaction, but the surprise itself
 still dominates — moving from the worst-miss to the biggest-beat decile is worth ~**8.6%**.
-
-### Central-bank communication
-
-**[Which Fed channel moves markets — the statement or the press conference?](reports/fomc_communication_channels_executive_report.html)**
-*U.S. FOMC · 277 statements (1994–2026), 93 press conferences (2011–2026) · FRBSF event-study data*
-The post-meeting **press conference has overtaken the statement**, rising from **27% to 69%** of
-policy-surprise variance over a decade. The two channels are nearly independent (correlation
-**−0.08**) and move different parts of the market: the *statement* sets the current policy rate,
-while the *press conference* drives medium- and long-maturity Treasury yields (**83%** of the
-10-year's FOMC-day move) and risk assets.
 
 ### Valuations & where corporate cash comes from
 
@@ -196,26 +117,6 @@ Sector selection is a primary driver of outcomes. Annualized returns span ~**1.0
 worst sectors by ~**20.8%**; leadership rotates materially by decade; and defensive sectors
 (Consumer Staples, 12.8% volatility) are far steadier than technology and energy.
 
-**[Is the news really getting more negative?](reports/news_sentiment_trends_executive_report.html)**
-*GDELT (301M event records, 1979–2026) + RavenPack · 20-outlet panel · 1.9M president-related items*
-Modern news reads negative on average (~**59%** negative, 2016–2026), but the "ever more negative"
-story only shows up in specific places. The all-source stream has been **flat** since 2016; within
-major mainstream outlets the negative share rose **71% → 78%** (2016–2023), across the political
-spectrum; presidential tone is presidency-specific (Trump's in-term coverage is by far the most
-negative, turning negative at his 2017 inauguration). A methodological headline frames it all:
-GDELT's 48-year archive is **three measurement regimes, not one series** (pre-2013 records carry no
-negative-tone values), so any naive long-run tone chart is an artifact.
-
-**[How has automotive innovation changed — and where are EVs going?](reports/automotive_innovation_executive_report.html)**
-*U.S. vehicle offerings MY1984–2025 (fueleconomy.gov); global EV sales 2010–2025 (IEA/OWID); automaker equity 2010–2024 (CRSP)*
-The U.S. new-car menu grew far more complex — turbocharging **6% → 51%** of models, mean
-transmission gears **3.9 → 8.2** — and electrified powertrains reached **48%** of the 2025 menu;
-battery-EV models went from **8 (2012) to 326** across 30 brands. The global inflection is
-centered on China: ~**53%** EV share of new cars there in 2025 (vs ~10% in the U.S.) and ~**63%**
-of world EV sales. Equity markets re-rated the shift sharply — $1 invested in Tesla at its 2010
-listing grew to ~**$254**. *Vehicle-feature measures are offerings-based (share of models offered),
-not sales-weighted.*
-
 ---
 
 ## Viewing the reports
@@ -231,22 +132,6 @@ markup. To read them as intended, either:
   deploy from `main`, root). The included [`index.html`](index.html) then becomes a browsable
   landing page linking to all eleven reports.
 
----
-
-## Validation & scope
-
-All eleven reports passed a suite-wide validation review (2026-07-13): **every headline number
-traces to a shipped data cell** (internal), and **every externally-checkable claim is corroborated
-against a real, retrievable source** with a verbatim excerpt and a matching value within tolerance
-(external). No fabricated sources; magnitudes with no external referent are honestly labelled
-`data-only`.
-
-Two things to keep in mind when reading:
-
-- These are **descriptive probes**, not causal studies. They characterize what the data show;
-  they do not, on their own, establish cause and effect. Each report states its own caveats.
-- A "reactive" or "co-moving" pattern is a statement about *timing and association*, not about
-  informational value or mechanism — the reports are careful to say what they do and don't claim.
 
 ---
 
@@ -265,9 +150,7 @@ Structure and contents are subject to change as the project matures.
 
 ## About
 
-Built by **Michael Senteney** (Yale University) as part of a suite of research-automation tools
-for empirical finance and accounting. The studies here were generated and verified with Claude
-Code.
+Built by **Michael Senteney** as part of a suite of research-automation tools
+for empirical finance and accounting. 
 
-*This is a personal research project. The reports are descriptive and provided for information
-only; nothing here is investment advice.*
+*This is a personal research project. The reports are descriptive and provided for information only; nothing here is investment advice.*
