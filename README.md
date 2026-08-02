@@ -3,7 +3,7 @@
 An AI agent that turns a user empirical-finance question into a **reproducible,
 self-checking descriptive study** — and ships each one as a stand-alone **executive briefing**.
 
-This repository shares those briefings: **8 executive reports**, one per study, each a
+This repository shares those briefings: **9 executive reports**, one per study, each a
 single self-contained HTML file with the key charts, tables, and findings embedded.
 
 > ### ⚠️ Work in progress
@@ -39,8 +39,8 @@ and an explicit list of caveats.
 
 ## The studies
 
-Eight studies span analysts and earnings, valuations and capital flows, ETFs and market
-liquidity, and sector performance. Each links to its full executive report.
+Nine studies span analysts and earnings announcements, valuations and capital flows, ETFs and
+market liquidity, and sector performance. Each links to its full executive report.
 
 ### Analysts & the earnings cycle
 
@@ -52,13 +52,29 @@ forward-looking output — the EPS forecast — is systematically walked *down* 
 clear, and ~**61%** do. The three outputs (forecasts, targets, ratings) move together, behaving
 as one underlying signal rather than three independent reads.
 
+**[What moves stock prices when companies report?](reports/statement_component_reactions_executive_report.html)**
+*U.S. common stocks, 378,788 quarterly announcements (11,599 firms), 2000–2024 · CRSP + Compustat + I/B/E/S*
+Earnings first, revenue second, capex nowhere. Moving from the worst to the best surprise bucket
+is worth **+7.5pp** of 3-day return for the EPS-vs-consensus surprise — roughly **2.4×** the same
+move in revenue (+3.1pp). On one uniform year-over-year yardstick the order runs earnings
+(+4.3pp) > gross profit (+4.0pp) > revenue (+3.1pp) > operating cash flow (+2.8pp), while
+operating expenses (+0.8pp) and capital expenditure (−0.4pp) barely register; a revenue beat
+paired with an earnings miss still loses **−1.3%**. The hierarchy holds for 25 years — what
+varies is *who* reacts: the signals matter ~**2.3×** more for small caps than large, loss-making
+firms shift attention toward revenue, utilities barely react, and real estate is the one sector
+that prices cash flow above earnings.
+
 **[Does the prior price run-up change how the market reacts to earnings?](reports/runup_earnings_reaction_executive_report.html)**
 *U.S. common stocks, 170,103 quarterly announcements (6,373 firms), 2010–2024*
 The reaction to the *same* earnings news depends on the stock's path since its last report. A
 beat pays **+2.4%** (3-day) after a big intra-quarter *decline* but only **+2.0%** after a big
 *run-up*; merely meeting consensus costs more after a run-up (−1.2% vs −0.9%); misses are
-punished hardest at *both* extremes. The prior path tilts the reaction, but the surprise itself
-still dominates — moving from the worst-miss to the biggest-beat decile is worth ~**8.6%**.
+punished hardest at *both* extremes. That sets a **break-even bar**: it takes a beat of about
+**+1.1¢** per share for the average reaction to turn positive — **+0.9¢** after a big decline
+versus **+1.4¢** after a big run-up (**+1.9¢** in the top run-up decile) — and merely meeting
+consensus leaves a stock more likely to fall than rise in *every* run-up group. The prior path
+tilts the reaction, but the surprise itself still dominates — moving from the worst-miss to the
+biggest-beat decile is worth ~**8.6%**.
 
 ### Valuations & where corporate cash comes from
 
@@ -83,11 +99,13 @@ after a −40% crash, **74%** cut capex.
 ### ETFs, co-movement & global liquidity
 
 **[How big is the U.S. ETF market, and who controls it?](reports/etf_growth_and_ownership_executive_report.html)**
-*U.S. ETFs, 1993–2025 (ownership to 2024) · CRSP + 13F · 4,779 funds*
+*U.S. ETFs, 1993–2025 (ownership to 2024) · CRSP + 13F + ICI/WFE · 4,779 funds*
 A ~**$13.4tn** market that is **78% equity**, **owned ~60% by institutions**, and highly
 concentrated: the top three sponsors (iShares, Vanguard, State Street) hold **72%** of all assets.
 The structure has been stable for a decade; the main change underway is a gradual broadening of
-competition beneath the big three.
+competition beneath the big three. For scale, ETF assets equal ~**18%** of the value of all
+U.S.-listed common stocks (~$57tn at end-2024) — ~**11%** counting only U.S.-focused equity ETFs —
+and the U.S. hosts ~**70%** of the **$19.2tn** invested in ETFs worldwide, a share stable since 2019.
 
 **[Are U.S. stocks moving in lockstep because of ETFs?](reports/etf_comovement_executive_report.html)**
 *CRSP daily, top 1,500 stocks, 1996–2024*
